@@ -53,10 +53,11 @@
 @keyframes v-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* ============ 01 HERO ============ */
-/* FOTO 01 do Bruno (Owner 2026-10-04), sem filtro nem blur: so gradientes nas bordas para a leitura do texto.
-   <1200: faixa cinematografica no topo (largura total, crop dirigido por faixa via data-adm hero.photo); texto e frame
-   logo abaixo, entrando sobre o fade inferior da foto (mesa). >=1200: placa a direita com Bruno + notebook inteiros,
-   texto a esquerda sobre a parede escura, frame na coluna direita. */
+/* FOTO 01 do Bruno (Owner 2026-11-30: panoramica 1914x822 com o quadro do leao), sem filtro nem blur: so gradientes
+   nas bordas para a leitura do texto. A foto e mais larga que todos os containers, entao o corte e so horizontal (x por
+   faixa via data-adm hero.photo). <1200: faixa cinematografica no topo (largura total); texto e frame logo abaixo,
+   entrando sobre o fade inferior da foto. >=1200: placa a direita ancorada no Bruno, o leao sai da sombra atras do
+   titulo, frame na coluna direita. */
 .hero { --hp-band: 100vw; --hp-in: 64px; position: relative; overflow: hidden; padding: calc(var(--hp-band) - var(--hp-in)) var(--v-m) var(--v-hero-pad-bottom); }
 .hero-bd { position: absolute; top: 0; left: 0; right: 0; height: var(--hp-band); }
 .hero-bd > .adm { position: absolute; inset: 0; }
@@ -84,18 +85,20 @@
   .hero-media { grid-column: 7 / span 6; }
 }
 @media (min-width: 1200px) {
-  /* placa: a foto ocupa a altura da 1a dobra a direita; o frame desce para abaixo da base do notebook (sobre a mesa que
-     se dissolve no fundo), sem cobrir rosto, notebook nem maos */
-  .hero { --hp-left: 30%; --hp-plate: clamp(720px, calc(100svh - var(--v-header-h)), 1000px); padding: var(--v-hero-pad-top) var(--v-m) 72px; }
+  /* placa: a foto ocupa a altura da 1a dobra a direita; a borda esquerda (20%) cai na parede escura, antes da moldura
+     do leao, para o fade nao cortar a juba; o frame fica abaixo da barba do Bruno, sem cobrir rosto nem o leao */
+  .hero { --hp-left: 20%; --hp-plate: clamp(720px, calc(100svh - var(--v-header-h)), 1000px); padding: var(--v-hero-pad-top) var(--v-m) 72px; }
   .hero-bd { left: var(--hp-left); height: var(--hp-plate); }
   .hero-grad { height: var(--hp-plate);
-    background: linear-gradient(90deg, #0A0A09 0%, rgba(10,10,9,.94) calc(var(--hp-left) - 2%), rgba(10,10,9,.28) calc(var(--hp-left) + 7%), rgba(10,10,9,0) calc(var(--hp-left) + 14%)),
+    /* opaco ate a borda da placa: em 1440 a borda cai dentro do quadro/notebook e um fade parcial deixava emenda visivel */
+    background: linear-gradient(90deg, #0A0A09 0%, #0A0A09 var(--hp-left), rgba(10,10,9,.55) calc(var(--hp-left) + 6%), rgba(10,10,9,.2) calc(var(--hp-left) + 11%), rgba(10,10,9,0) calc(var(--hp-left) + 16%)),
       linear-gradient(180deg, rgba(10,10,9,.36) 0%, rgba(10,10,9,0) 12%, rgba(10,10,9,0) 68%, rgba(10,10,9,.72) 88%, #0A0A09 100%); }
   .hero-text { grid-column: 1 / span 5; grid-row: 1; min-height: calc(var(--hp-plate) - 2 * var(--v-hero-pad-top)); justify-content: center; }
-  /* topo do frame = base real do notebook + 12 px. Geometria do cover da foto (object-position y 30%): altura renderizada
-     rh = max(placa, largura da placa x 1086/1448 = 70vw x .75 = 52.5vw); base do notebook = .30 x placa + (.77 - .30) x rh.
-     Em placas mais largas que 4:3 (1600/1920/ultrawide) a foto cresce pela largura e o notebook desce: o frame acompanha. */
-  .hero-media { grid-column: 8 / span 5; grid-row: 1; margin-top: calc(var(--hp-plate) * .3 + max(var(--hp-plate), 52.5vw) * .47 + 12px - var(--v-hero-pad-top)); }
+  /* topo do frame = peito do Bruno (y .77 da foto, abaixo da barba ~.61) + 12 px. Geometria do cover (object-position
+     y 50%): altura renderizada rh = max(placa, largura da placa x 822/1914 = 80vw x .4295 = 34.4vw); y da foto f cai em
+     .5 x placa + (f - .5) x rh. Ate ~2900 px de largura a foto e presa pela altura (rh = placa); em ultrawide ela cresce
+     pela largura e o frame acompanha. */
+  .hero-media { grid-column: 8 / span 5; grid-row: 1; margin-top: calc(var(--hp-plate) * .5 + max(var(--hp-plate), 34.4vw) * .27 + 12px - var(--v-hero-pad-top)); }
 }
 /* entrada (FULL): h1/lead/CTAs opacity + translateY 12, stagger 80ms, 700ms; REDUCED: opacity 200ms; SAVE: nada */
 :root[data-motion="full"] .hero-text > * { animation: v-rise 700ms var(--v-ease-premium) both; }

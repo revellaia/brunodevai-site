@@ -22,13 +22,13 @@
   "media": {
     "hero": {
       "photo": {
-        "source": "03_BRUNO/approved/Retrato 1.png",
-        "w": 1448,
-        "h": 1086,
-        "avif": "/assets/bruno/bruno-hero-1448.avif",
-        "webp": "/assets/bruno/bruno-hero-1448.webp",
-        "avifSet": "/assets/bruno/bruno-hero-960.avif 960w, /assets/bruno/bruno-hero-1448.avif 1448w",
-        "webpSet": "/assets/bruno/bruno-hero-960.webp 960w, /assets/bruno/bruno-hero-1448.webp 1448w"
+        "source": "Midia Herosection/bruno-hero-leao-wide-source-1914x822.png (Owner 2026-11-30)",
+        "w": 1914,
+        "h": 822,
+        "avif": "/assets/bruno/bruno-hero-wide-1914.avif",
+        "webp": "/assets/bruno/bruno-hero-wide-1914.webp",
+        "avifSet": "/assets/bruno/bruno-hero-wide-960.avif 960w, /assets/bruno/bruno-hero-wide-1440.avif 1440w, /assets/bruno/bruno-hero-wide-1914.avif 1914w",
+        "webpSet": "/assets/bruno/bruno-hero-wide-960.webp 960w, /assets/bruno/bruno-hero-wide-1440.webp 1440w, /assets/bruno/bruno-hero-wide-1914.webp 1914w"
       },
       "film": {
         "slug": "presence",

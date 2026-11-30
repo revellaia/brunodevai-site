@@ -1,19 +1,19 @@
 {
   "$meta": {
     "generator": "tools/build-proof.mjs",
-    "base_commit": "0ce76c4",
+    "base_commit": "56110ac",
     "note": "Measured from the real tree. qa = last local QA run (null = not measured yet, rows depending on it are omitted). Do not edit by hand."
   },
   "media": {
-    "tree_mib": 28.52,
+    "tree_mib": 29.16,
     "budget_mib": 40,
     "target_mib": 60,
     "mp4_mib": 23.85,
-    "media_mib": 28.08,
-    "orphans": 0,
+    "media_mib": 28.72,
+    "orphans": 12,
     "pass": true,
     "hero_film_mib": 6.66,
-    "hero_photo_kib": 246.6
+    "hero_photo_kib": 680.9
   },
   "baseline": {
     "commit": "c7330d6",
@@ -31,7 +31,7 @@
     "js_files": 8,
     "js_gz_kb": 12.2,
     "css_files": 4,
-    "css_gz_kb": 14.3
+    "css_gz_kb": 14.5
   },
   "security": {
     "csp_self": true,

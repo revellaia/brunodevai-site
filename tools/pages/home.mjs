@@ -25,8 +25,10 @@ function slides(c) {
 /* poster AVIF quando existe (so o slide 01, sempre eager): fill e poster pedem a MESMA URL (um download). O poster do slide 01
    vai com fetchpriority low: a banda inicial e da FOTO 01 (LCP) e dos scripts; o filme cobre o poster logo em seguida. */
 const pic = (x, img) => x.posterAvif ? h`<picture><source type="image/avif" srcset="${x.posterAvif}">${img}</picture>` : img;
-/* foto do hero: faixa de largura total (<1200) ou placa a direita (>=1200, ~70% da viewport) */
-export const HERO_PHOTO_SIZES = '(min-width: 1200px) 72vw, 100vw';
+/* foto do hero (panoramica 2.33:1, cover presa pela altura): o sizes declara a largura RENDERIZADA, nao a do container.
+   >=1200 placa de 720-1000 px de altura -> 1676-2328 px; 1024 faixa 58vw -> 135vw; 768 faixa min(72vw, 620) -> ~168vw;
+   <768 faixa quadrada 100vw -> 233vw */
+export const HERO_PHOTO_SIZES = '(min-width: 1200px) 1914px, (min-width: 1024px) 135vw, (min-width: 768px) 168vw, 233vw';
 
 function hero(c) {
   const ph = c.site.media.hero.photo;
